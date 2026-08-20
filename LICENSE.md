@@ -1,6 +1,6 @@
 # MIT License
 
-Copyright (c) 2026 Praveen D Chougale and Usha Anathakumar
+Copyright (c) 2026 Praveen D Chougale and Usha Ananthakumar
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

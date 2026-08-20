@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use vald.extractor, please cite it as below."
+title: "vald.extractor: A Fault-Tolerant Pipeline for VALD ForceDecks API Data Extraction and Standardization"
+version: 0.1.1
+authors:
+  - family-names: Chougale
+    given-names: Praveen D.
+    orcid: "https://orcid.org/0000-0002-5262-4726"
+    email: praveenmaths89@gmail.com
+  - family-names: Ananthakumar
+    given-names: Usha
+    orcid: "https://orcid.org/0000-0003-1983-2168"
+    email: usha@som.iitb.ac.in
+license: MIT
+repository-code: "https://github.com/praveenmaths89/vald.extractor"
+url: "https://CRAN.R-project.org/package=vald.extractor"
+keywords:
+  - R
+  - sports analytics
+  - VALD
+  - ForceDecks
+  - data engineering
+date-released: "2026-01-22"

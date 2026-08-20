@@ -24,3 +24,8 @@
 ^READY_TO_SUBMIT\.md$
 ^KEYCHAIN_POPUP_INFO\.md$
 ^FINAL_INSTRUCTIONS\.md$
+^paper\.md$
+^paper\.bib$
+^CONTRIBUTING\.md$
+^CITATION\.cff$
+^JOSS-SUBMISSION$
