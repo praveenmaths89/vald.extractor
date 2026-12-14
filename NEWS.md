@@ -1,3 +1,7 @@
+# vald.extractor (development version)
+
+* Added GitHub Actions workflows for R CMD check and test coverage.
+
 # vald.extractor 0.1.2
 
 ## Bug fixes
