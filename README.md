@@ -2,7 +2,6 @@
 
 <!-- badges: start -->
 [![CRAN status](https://www.r-pkg.org/badges/version/vald.extractor)](https://CRAN.R-project.org/package=vald.extractor)
-[![R-CMD-check](https://github.com/praveenmaths89/vald.extractor/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/praveenmaths89/vald.extractor/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 ## Robust Pipeline for VALD ForceDecks Data Extraction and Analysis

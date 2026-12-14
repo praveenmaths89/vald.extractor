@@ -1,3 +1,31 @@
+# vald.extractor 0.1.2
+
+## Bug fixes
+
+* `fetch_vald_metadata()` now authenticates against the VALD OAuth token
+  endpoint `https://auth.prd.vald.com/oauth/token` and sends
+  `audience = "vald-api-external"`, as required since VALD's March 2026
+  authentication migration. The retired endpoint
+  `https://security.valdperformance.com/connect/token` is no longer used.
+* `fetch_vald_metadata()` now respects its `region` argument when building the
+  profile and tenant API URLs (previously the Australia East endpoints were
+  always used). Invalid region codes now raise an error.
+* `standardize_vald_metadata()` now reports a clear error when no profile ID
+  column is found (the previous check never triggered).
+* `fetch_vald_batch()` now returns empty results instead of failing when no
+  tests are found for the requested start date, and resets the `valdr` start
+  date on failure.
+
+## Changes
+
+* `fetch_vald_batch()` returns an additional `failed_chunks` element listing
+  chunks whose trial download failed, and warns when some chunks failed.
+* The minimum `valdr` version is now 2.2.0, the first release that uses the
+  new VALD token endpoint.
+* Removed the broken R-CMD-check badge from the README.
+* Corrected the spelling of Usha Ananthakumar's name in `LICENSE` and the
+  package documentation.
+
 # vald.extractor 0.1.1
 
 ## Metadata Fix
