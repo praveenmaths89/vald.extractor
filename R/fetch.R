@@ -13,10 +13,15 @@
 #'   Reduce this value if you experience timeout errors.
 #' @param verbose Logical. If TRUE, prints progress messages. Default is TRUE.
 #'
-#' @return A list containing two data frames:
+#' @return A list containing three elements:
 #'   \describe{
 #'     \item{tests}{Data frame of all tests metadata}
 #'     \item{trials}{Data frame of all trials (individual repetitions) data}
+#'     \item{failed_chunks}{Data frame with columns \code{chunk},
+#'       \code{start_row}, \code{end_row} and \code{error}, one row per
+#'       chunk whose trial download failed. It has zero rows when every chunk
+#'       succeeded. If no tests are found, \code{tests} and \code{trials}
+#'       are empty data frames.}
 #'   }
 #'
 #' @details
@@ -79,9 +84,24 @@ fetch_vald_batch <- function(start_date, chunk_size = 100, verbose = TRUE) {
     message("Total test rows fetched: ", nrow(all_tests_data))
   }
 
-  total_tests <- nrow(all_tests_data)
+  total_tests <- if (is.null(all_tests_data)) 0L else nrow(all_tests_data)
+
+  if (total_tests == 0L) {
+    if (verbose) message("No tests found from ", start_date, "; nothing to fetch.")
+    valdr::set_start_date(NULL)
+    return(list(
+      tests = if (is.null(all_tests_data)) data.frame() else all_tests_data,
+      trials = data.frame(),
+      failed_chunks = data.frame(
+        chunk = integer(), start_row = integer(),
+        end_row = integer(), error = character()
+      )
+    ))
+  }
+
   chunk_starts <- seq(1, total_tests, by = chunk_size)
   all_trial_chunks <- list()
+  failed_chunks <- list()
 
   if (verbose) {
     message("--- Starting data pull for TRIALS (in chunks)... ---")
@@ -104,6 +124,10 @@ fetch_vald_batch <- function(start_date, chunk_size = 100, verbose = TRUE) {
       }
 
     }, error = function(e) {
+      failed_chunks[[length(failed_chunks) + 1L]] <<- data.frame(
+        chunk = i, start_row = start_row, end_row = end_row,
+        error = conditionMessage(e), stringsAsFactors = FALSE
+      )
       if (verbose) {
         message("ERROR on chunk ", i, " (rows ", start_row, "-", end_row, "): ", e$message)
         message("Continuing to next chunk...")
@@ -113,8 +137,29 @@ fetch_vald_batch <- function(start_date, chunk_size = 100, verbose = TRUE) {
 
   if (verbose) message("TRIAL data pull complete!")
 
+  failed_chunks_df <- if (length(failed_chunks) > 0) {
+    dplyr::bind_rows(failed_chunks)
+  } else {
+    data.frame(
+      chunk = integer(), start_row = integer(),
+      end_row = integer(), error = character()
+    )
+  }
+
   if (length(all_trial_chunks) == 0) {
-    stop("No trial data was successfully fetched.")
+    valdr::set_start_date(NULL)
+    stop("No trial data was successfully fetched.",
+         if (nrow(failed_chunks_df) > 0) {
+           paste0(" ", nrow(failed_chunks_df), " chunk(s) failed; first error: ",
+                  failed_chunks_df$error[1])
+         } else {
+           ""
+         })
+  }
+
+  if (nrow(failed_chunks_df) > 0) {
+    warning(nrow(failed_chunks_df), " of ", length(chunk_starts),
+            " chunk(s) failed to download; see $failed_chunks.", call. = FALSE)
   }
 
   all_trials_data <- dplyr::bind_rows(all_trial_chunks)
@@ -126,6 +171,7 @@ fetch_vald_batch <- function(start_date, chunk_size = 100, verbose = TRUE) {
 
   return(list(
     tests = all_tests_data,
-    trials = all_trials_data
+    trials = all_trials_data,
+    failed_chunks = failed_chunks_df
   ))
 }

@@ -299,7 +299,7 @@ standardize_vald_metadata <- function(profiles, groups, verbose = TRUE) {
   possible_profile_id_cols <- c("profileId", "id", "profileId_from_list", "ProfileId")
   profile_id_col <- intersect(possible_profile_id_cols, names(profiles))[1]
 
-  if (is.null(profile_id_col)) {
+  if (is.na(profile_id_col)) {
     stop("No profile id column found. Expected one of: ",
          paste(possible_profile_id_cols, collapse = ", "))
   }

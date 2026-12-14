@@ -16,10 +16,15 @@ Reduce this value if you experience timeout errors.}
 \item{verbose}{Logical. If TRUE, prints progress messages. Default is TRUE.}
 }
 \value{
-A list containing two data frames:
+A list containing three elements:
   \describe{
     \item{tests}{Data frame of all tests metadata}
     \item{trials}{Data frame of all trials (individual repetitions) data}
+    \item{failed_chunks}{Data frame with columns \code{chunk},
+      \code{start_row}, \code{end_row} and \code{error}, one row per
+      chunk whose trial download failed. It has zero rows when every chunk
+      succeeded. If no tests are found, \code{tests} and \code{trials}
+      are empty data frames.}
   }
 }
 \description{
