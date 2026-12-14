@@ -29,3 +29,4 @@
 ^CONTRIBUTING\.md$
 ^CITATION\.cff$
 ^JOSS-SUBMISSION$
+^cran-comments\.md$
