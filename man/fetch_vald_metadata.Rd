@@ -20,7 +20,8 @@ fetch_vald_metadata(
 \item{tenant_id}{Character. Your VALD tenant ID.}
 
 \item{region}{Character. VALD region code (e.g., "aue" for Australia East).
-Default is "aue".}
+Default is "aue". Other VALD regions include "use" (US East) and
+"euw" (Europe West).}
 
 \item{verbose}{Logical. If TRUE, prints progress messages. Default is TRUE.}
 }
@@ -38,6 +39,14 @@ token management, pagination, and robust JSON parsing.
 }
 \details{
 Fetch VALD Metadata via OAuth2
+
+Authentication uses the VALD OAuth token endpoint
+\code{https://auth.prd.vald.com/oauth/token} with the
+\code{audience = "vald-api-external"} parameter introduced in VALD's
+March 2026 authentication migration. The profile and tenant endpoints are
+built from \code{region}, following the same pattern as \pkg{valdr}:
+\code{https://prd-<region>-api-externalprofile.valdperformance.com} and
+\code{https://prd-<region>-api-externaltenants.valdperformance.com}.
 }
 \examples{
 \donttest{
